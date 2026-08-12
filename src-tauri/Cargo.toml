@@ -1,0 +1,35 @@
+[package]
+name = "repath-clip"
+version = "0.1.0"
+description = "RepathClip — クリップボード上のパス文字列を自動置換する常駐ツール"
+authors = ["RepathClip"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+# The `_lib` suffix avoids a name collision with the binary on Windows.
+name = "repath_clip_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2"
+tauri-plugin-window-state = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+arboard = "3"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.59", features = ["Win32_UI_Shell"] }
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
