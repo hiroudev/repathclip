@@ -2,6 +2,13 @@
 
 Windows向けの常駐クリップボード変換ツール。ファイルサーバ移行などで古いパス(`\\old-server\share\file.txt`)が使えなくなったとき、コピーした瞬間に新パス(`\\new-server\share\file.txt`)へ自動で書き換える。
 
+## ダウンロード
+
+ビルド不要ですぐ試したい場合は、[Releases](https://github.com/hiroudev/repathclip/releases/latest) から以下のどちらかをダウンロードして実行してください(管理者権限・Rust/Node環境は不要)。
+
+- `RepathClip_x.y.z_x64_en-US.msi` — Windows標準MSIインストーラー
+- `RepathClip_x.y.z_x64-setup.exe` — NSIS製セットアップ
+
 ## 特徴
 
 - タスクトレイに常駐し、クリップボードのテキスト変化を監視して置換ルールを自動適用
